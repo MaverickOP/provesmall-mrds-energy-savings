@@ -1,0 +1,6 @@
+# Tested with Python 3.13 (versions used for the results in the paper)
+pandas==3.0.5
+numpy==2.5.3
+lightgbm==4.7.0
+holidays==0.109
+matplotlib==3.11.2
