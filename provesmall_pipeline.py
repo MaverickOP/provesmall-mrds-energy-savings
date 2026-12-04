@@ -448,12 +448,12 @@ ax.tick_params(labelsize=7, colors="#6b6b6b"); ax.grid(axis="y", color=GRID, lw=
 for sp in ("top", "right"):
     ax.spines[sp].set_visible(False)
 ax.legend(fontsize=7, frameon=False, loc="upper right", ncol=2)
-fig.tight_layout(pad=.3); fig.savefig(f"{OUT}/figures/fig1_week_office.png"); plt.close(fig)
+fig.tight_layout(pad=.3); fig.savefig(f"{OUT}/figures/fig1_week_office.png", bbox_inches="tight", pad_inches=.03); plt.close(fig)
 log("Fig. 1 building:", fig1_b)
 
-# Fig. 2: detection curves, leave-one-out margin, 90% bootstrap bands (margins held fixed, as in the paper)
+# Fig. 2: detection curves, leave-one-out margin, 90% bootstrap bands with margins re-estimated in each resample
 T = pd.read_csv(f"{OUT}/loo_detection_ci.csv")
-T = T[(T.subset == "all") & (T.bootstrap == "conditional")]
+T = T[(T.subset == "all") & (T.bootstrap == "recalibrated")]
 fig, ax = plt.subplots(figsize=(3.5, 2.45), dpi=300)
 for name, c, mk in (("TOWT", BLUE, "o"), ("LightGBM", ORANGE, "s")):
     t = T[T.model == name]
@@ -466,7 +466,7 @@ ax.set_xlim(-.5, 30.8); ax.set_ylim(0, 102); ax.grid(axis="y", color=GRID, lw=.6
 for sp in ("top", "right"):
     ax.spines[sp].set_visible(False)
 ax.legend(loc="center right", bbox_to_anchor=(1, .42), frameon=False, fontsize=7)
-fig.tight_layout(pad=.3); fig.savefig(f"{OUT}/figures/fig2_detection_curve.png"); plt.close(fig)
+fig.tight_layout(pad=.3); fig.savefig(f"{OUT}/figures/fig2_detection_curve.png", bbox_inches="tight", pad_inches=.03); plt.close(fig)
 
 json.dump({"passed_quality": len(keep), "candidates": int(elec.shape[1]), "flagged": FLAGGED,
            "median_abs_yoy": float(yoy.abs().median()), "share_yoy_over_10pct": float((yoy.abs() > .1).mean()),
