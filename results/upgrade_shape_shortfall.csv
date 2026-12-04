@@ -1,0 +1,21 @@
+shape,s_pct,buildings_capped,mean_shortfall_pctpt,max_shortfall_pctpt
+HVAC-weighted,0.0,0,0.0,0.0
+HVAC-weighted,2.0,0,0.0,0.0
+HVAC-weighted,5.0,0,0.0,0.0
+HVAC-weighted,10.0,0,0.0,0.0
+HVAC-weighted,15.0,0,0.0,0.0
+HVAC-weighted,20.0,0,0.0,0.0
+HVAC-weighted,22.5,0,0.0,0.008
+HVAC-weighted,25.0,7,0.002,0.029
+HVAC-weighted,27.500000000000004,25,0.005,0.068
+HVAC-weighted,30.0,26,0.012,0.155
+occupied hours,0.0,0,0.0,0.0
+occupied hours,2.0,0,0.0,0.0
+occupied hours,5.0,0,-0.0,0.0
+occupied hours,10.0,1,0.002,0.236
+occupied hours,15.0,2,0.041,5.236
+occupied hours,20.0,2,0.108,10.236
+occupied hours,22.5,3,0.142,12.736
+occupied hours,25.0,5,0.222,15.236
+occupied hours,27.500000000000004,13,0.352,17.736
+occupied hours,30.0,47,0.78,20.236
