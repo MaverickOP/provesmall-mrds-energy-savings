@@ -1,0 +1,9 @@
+subset,model,bootstrap,n_buildings,median_margin_pct,point_MRDS_pct,share_FS_over_10pct,MRDS_distribution_pct
+all,TOWT,conditional,150,12.86,20.0,43.4,"{""20"": 53.0, ""undefined"": 43.4, ""22.5"": 2.2, ""15"": 1.2, ""25"": 0.2}"
+all,TOWT,recalibrated,150,12.86,20.0,9.6,"{""20"": 65.8, ""22.5"": 11.6, ""undefined"": 9.6, ""15"": 6.2, ""25"": 3.5, ""27.5"": 2.6, ""30"": 0.4, "">30"": 0.3}"
+all,LightGBM,conditional,150,12.47,20.0,42.9,"{""20"": 54.5, ""undefined"": 42.8, ""22.5"": 1.8, ""25"": 0.6, ""15"": 0.2}"
+all,LightGBM,recalibrated,150,12.47,20.0,10.0,"{""20"": 66.0, ""22.5"": 14.6, ""undefined"": 10.0, ""15"": 4.6, ""25"": 2.6, ""27.5"": 1.8, "">30"": 0.3, ""30"": 0.2}"
+excl_flagged,TOWT,conditional,147,12.75,20.0,43.0,"{""20"": 54.0, ""undefined"": 43.0, ""22.5"": 1.7, ""15"": 1.4, ""25"": 0.0}"
+excl_flagged,TOWT,recalibrated,147,12.75,20.0,37.1,"{""20"": 49.6, ""undefined"": 37.1, ""15"": 7.6, ""22.5"": 4.4, ""27.5"": 0.8, ""25"": 0.4}"
+excl_flagged,LightGBM,conditional,147,12.1,20.0,43.9,"{""20"": 53.9, ""undefined"": 43.8, ""15"": 1.8, ""22.5"": 0.4}"
+excl_flagged,LightGBM,recalibrated,147,12.1,20.0,37.4,"{""20"": 50.7, ""undefined"": 37.4, ""15"": 6.0, ""22.5"": 4.8, ""25"": 0.8, ""27.5"": 0.2}"

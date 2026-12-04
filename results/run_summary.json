@@ -1,0 +1,19 @@
+{
+  "passed_quality": 458,
+  "candidates": 534,
+  "flagged": [
+    "Rat_assembly_Jennie",
+    "Rat_education_Humberto",
+    "Rat_public_Fredrick"
+  ],
+  "median_abs_yoy": 0.061896750359259844,
+  "share_yoy_over_10pct": 0.2733333333333333,
+  "temperature_peak_hour": {
+    "Bear": 14,
+    "Fox": 16,
+    "Rat": 15
+  },
+  "fig1_building": "Rat_office_Rosemary",
+  "k_rank_half_split": 69,
+  "k_rank_loo": 135
+}
