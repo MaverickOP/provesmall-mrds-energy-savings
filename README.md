@@ -32,6 +32,8 @@ pip install -r requirements.txt
 jupyter nbconvert --to notebook --execute provesmall_pipeline.ipynb   # or: python provesmall_pipeline.py
 ```
 
+**Verified run.** The files in `results/` come from a full run of this notebook in a fresh Google Colab session (*Runtime → Run all*), and every table and figure in the paper matches them.
+
 All random steps use seed 42. The data paths can be changed with the environment variables `PROVESMALL_DATA` (default `data`) and `PROVESMALL_OUT` (default `results`).
 
 ## Pipeline
@@ -48,11 +50,11 @@ All random steps use seed 42. The data paths can be changed with the environment
 | 7 | Forecast accuracy on 2017 (MAE, RMSE, CV(RMSE), NMBE, ASHRAE Guideline 14) |
 | 8 | Injected savings 0, 2, 5, 10, 15, 20, 22.5, 25, 27.5, 30% and the yearly saving estimate |
 | 9 | Finite-sample conformal margin: the k-th smallest no-saving estimate, k = ceil(0.9(n+1)); k = 69 of 75 (half-split), 135 of 149 (leave-one-out) |
-| 10 | Half-split margin, 200 random splits, with and without the 5 flagged buildings |
+| 10 | Half-split margin, 200 random splits, with and without the 3 flagged buildings |
 | 11 | Leave-one-out margins and 2,000 bootstrap resamples of buildings (margins held fixed, and recalibrated in each resample) |
 | 12 | Within-year margin from 2016 out-of-sample errors (six 2-month blocks, weekly block bootstrap) |
 | 13 | Site dependence: results by site and leave-one-site-out calibration |
-| 14 | Upgrade-shaped savings (occupied hours, HVAC-weighted) with the same yearly kWh as the uniform cut |
+| 14 | Upgrade-shaped savings (occupied hours, HVAC-weighted) with the same yearly kWh as the uniform cut, and the shortfall where an hourly cut is capped at the load |
 | 15 | Figures 1 and 2 |
 
 ## Data

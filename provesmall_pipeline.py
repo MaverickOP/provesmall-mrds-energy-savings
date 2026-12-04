@@ -425,6 +425,21 @@ for col, name in MODELS:
 SH = pd.DataFrame(SH); SH.to_csv(f"{OUT}/upgrade_shapes.csv", index=False)
 log("\n" + SH.to_string(index=False))
 
+# Shortfall from capping: realized yearly saving of each shape versus the target s, per saving level
+RS = []
+for shape, fn in (("occupied hours", occupied), ("HVAC-weighted", hvac)):
+    for b, g in te.groupby("building_id", observed=True):
+        d = g.dropna(subset=["load"])
+        for s in SAV:
+            short = 100 * (s - fn(d, s).sum() / d["load"].sum())
+            RS.append({"shape": shape, "building_id": b, "s_pct": 100 * s, "shortfall_pctpt": short})
+RS = pd.DataFrame(RS)
+RS = (RS.groupby(["shape", "s_pct"]).shortfall_pctpt
+        .agg(buildings_capped=lambda x: int((x > 0.01).sum()), mean_shortfall_pctpt="mean",
+             max_shortfall_pctpt="max").round(3).reset_index())
+RS.to_csv(f"{OUT}/upgrade_shape_shortfall.csv", index=False)
+log("\n" + RS.to_string(index=False))
+
 # %%
 # 15. Figures
 import matplotlib
